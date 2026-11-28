@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import random
 import time
 from re import sub
 
@@ -34,6 +35,13 @@ class Shredder(object):
         self.__dict__.update({"_{}".format(k): config[k] for k in config})
 
         self._user = user
+        # Normalize the per-item delay so a scalar config value means a fixed delay
+        delay = config.get("remove_delay_range", [2, 5])
+        if isinstance(delay, (int, float)):
+            delay = (delay, delay)
+        else:
+            delay = (delay[0], delay[1])
+        self._remove_delay_range = delay
         self._connect()
 
         if self._save_directory:
@@ -64,6 +72,8 @@ class Shredder(object):
         self._logger.info("Deleting items not whitelisted until {}".format(self._recent_cutoff))
         self._logger.info("Ignoring ALL items after {}".format(self._recent_cutoff))
         self._logger.info("Targeting {} sorted by {}".format(self._item, self._sort))
+        if delay[1] > 0:
+            self._logger.info("Waiting {}-{} seconds between each removal".format(delay[0], delay[1]))
         if self._blacklist:
             self._logger.info("Deleting ALL items from subreddits {}".format(", ".join(list(self._blacklist))))
         if self._whitelist:
@@ -124,7 +134,9 @@ class Shredder(object):
         self._logger.info("Deleting submission: #{id} {url}".format(id=sub.id, url=sub.url.encode("utf-8")))
 
     def _remove_comment(self, comment):
-        if self._replacement_format == "random":
+        if self._replacement_format in ("none", ""):
+            replacement_text = None
+        elif self._replacement_format == "random":
             replacement_text = get_sentence()
         elif self._replacement_format == "dot":
             replacement_text = "."
@@ -132,11 +144,14 @@ class Shredder(object):
             replacement_text = self._replacement_format
 
         short_text = sub(b"\n\r\t", " ", comment.body[:35].encode("utf-8"))
-        msg = "/r/{}/ #{} ({}) with: {}".format(comment.subreddit, comment.id, short_text, replacement_text)
+        msg = "/r/{}/ #{} ({})".format(comment.subreddit, comment.id, short_text)
 
-        self._logger.debug("Editing and deleting {msg}".format(msg=msg))
-        if not self._trial_run:
-            comment.edit(replacement_text)
+        if replacement_text is None:
+            self._logger.debug("Deleting {msg} without editing".format(msg=msg))
+        else:
+            self._logger.debug("Editing and deleting {msg} with: {text}".format(msg=msg, text=replacement_text))
+            if not self._trial_run:
+                comment.edit(replacement_text)
 
     def _remove(self, item):
         if self._keep_a_copy and self._save_directory:
@@ -155,6 +170,11 @@ class Shredder(object):
             COMMENT_DELETED_COUNT.inc()
         if not self._trial_run:
             item.delete()
+            low, high = self._remove_delay_range
+            if high > 0:
+                # Pace deletions so writes are not bursty; bulk operations at machine
+                # speed are the pattern Reddit's automated anti-spam systems flag.
+                time.sleep(random.uniform(low, high))
 
     def _remove_things(self, items):
         self._logger.info("Loading items to delete...")
