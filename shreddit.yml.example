@@ -61,11 +61,14 @@ keep_a_copy: False
 save_directory: /tmp
 
 # Replacement text format
-# Defines what you want to edit deleted content with pre-deletion (to ensure
-# it's not saved in their database).
-# Default: Random string. But this can be detected as spam in some cases.
-# options: [random, dot, "user entered string"]
-replacement_format: random
+# Whether to overwrite comment text with a replacement before deleting.
+# WARNING: Mass-editing comments at machine speed matches the pattern Reddit's
+# automated anti-spam systems associate with spam bots, and users of bulk
+# edit tools have had accounts suspended for it. Editing before deleting also
+# provides little privacy benefit since Reddit retains edit history server-side.
+# options: [none, random, dot, "user entered string"]
+# none: delete without editing (default, recommended)
+replacement_format: none
 
 # Debug level, how much output you want
 # See: https://docs.python.org/3/library/logging.html#logging-levels
@@ -77,6 +80,12 @@ wordlist: []
 
 # Batch cooldown
 # This controls how long (in seconds) to wait between each set of 1000 deletions.
-batch_cooldown: 10
+batch_cooldown: 60
+
+# Random pause range (in seconds) between each edit/delete operation so API
+# writes are not bursty. Bulk operations at machine speed can trip Reddit's
+# automated anti-spam filters and lead to account suspension.
+# Set to [0, 0] to disable. A single number is treated as a fixed delay.
+remove_delay_range: [2, 5]
 
 # vim: syntax=yaml ts=2
