@@ -4,6 +4,27 @@
 
 This also includes changes from the [pythonInRelay/Shreddit](https://github.com/pythonInRelay/Shreddit) fork.
 
+## ⚠️ Account suspension risk — read before running
+
+Shreddit operates on your own account through Reddit's official API, which is the sanctioned way to do this.
+However, Reddit's **automated anti-spam systems** flag behavior *patterns*, not just API usage. Mass-editing
+comments to placeholder text at machine speed matches the pattern those systems associate with spam bots, and
+users of bulk edit/delete tools (including this tool's previous defaults) have had their accounts suspended.
+
+To reduce that risk, this tool now defaults to:
+
+- **Deleting without editing** (`replacement_format: none`). Editing comments to random text before deleting
+  offered little privacy benefit — Reddit retains edit history server-side — while doubling API writes and
+  matching the fingerprint Reddit associates with spam bots. Set `replacement_format` to `random`, `dot`, or a
+  custom string only if you accept the added risk.
+- **Paced writes** — a random pause between each deletion (`remove_delay_range: [2, 5]`) and a 60-second
+  `batch_cooldown` between 1000-item batches, so writes are not bursty.
+- `ratelimit_seconds=31` included in the generated `praw.ini` so PRAW stays well within Reddit's free-tier
+  API rate limits.
+
+If your account was suspended, you can appeal at <https://www.reddit.com/appeal> or by replying to the
+suspension email. Automated anti-spam suspensions are sometimes reversed on appeal.
+
 ## Docker
 This is the recommended route. If you run into a bug, please ensure it is reproducible inside of docker. I will not troubleshoot local installations.
 
@@ -159,6 +180,7 @@ client_id=f3FaKeD4t40PsJ
 client_secret=dfK3pfMoReFAkEDaTa123456789
 username=testuser
 password=123passwordgoeshere123
+ratelimit_seconds=31
 ```
 
 Keep your praw.ini either in the current directory when running `shreddit`, or in one of the config folders
