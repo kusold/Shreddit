@@ -28,11 +28,15 @@ jobs:
         id: semantic
         uses: cycjimmy/semantic-release-action@v8.1.4
         with:
+          # Pin conventional-changelog-conventionalcommits to the last major
+          # compatible with conventional-changelog-writer v8, which is what
+          # semantic-release's release-notes-generator loads. Preset v9+
+          # requires writer v9 and fails generateNotes with "Missing helper".
           extra_plugins: |
             @semantic-release/changelog
             @semantic-release/git
             @semantic-release/exec
-            conventional-changelog-conventionalcommits
+            conventional-changelog-conventionalcommits@^8.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
