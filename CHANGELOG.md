@@ -2,6 +2,74 @@
 
 All notable changes to this project will be documented in this file.
 
+## [7.0.0](https://github.com/kusold/Shreddit/compare/v6.5.0...v7.0.0) (2026-12-01)
+
+### ⚠ BREAKING CHANGES
+
+* **shredder:** default replacement_format changed from "random" to
+"none"; default batch_cooldown raised from 10 to 60 seconds; runs are
+now paced by default via remove_delay_range [2, 5].
+
+### Features
+
+* **shredder:** default to delete-only removal and pace API writes ([fce375e](https://github.com/kusold/Shreddit/commit/fce375e944d7b029d466e2f5f246aef1b9374929))
+
+### Bug Fixes
+
+* **config:** include ratelimit_seconds in generated praw.ini ([ad83870](https://github.com/kusold/Shreddit/commit/ad8387064c67acf5d9327dfe895159f8de6addef))
+
+### Documentation
+
+* **readme:** warn about suspension risk and document appeal path ([31074ab](https://github.com/kusold/Shreddit/commit/31074ab7d80e3956522bc2fc13bca7eb40f6bff7))
+
+### Continuous Integration
+
+* **release:** pin conventionalcommits preset to v8 for writer compat ([#300](https://github.com/kusold/Shreddit/issues/300)) ([85ba762](https://github.com/kusold/Shreddit/commit/85ba7629c5cffbdaa94fa365b729aac2d5d24d68))
+
+### Chores
+
+* **deps:** bump actions/checkout from 6 to 7 ([d39d931](https://github.com/kusold/Shreddit/commit/d39d931a62b7d4c13d1bfbdbecfbfcaabc4e0b36))
+* **deps:** bump actions/dependency-review-action from 4.9.0 to 5.0.0 ([c5c4425](https://github.com/kusold/Shreddit/commit/c5c44254ab8698790d7d86975fc07b41178ad883))
+* **deps:** bump actions/github-script from 8 to 9 ([74724f1](https://github.com/kusold/Shreddit/commit/74724f110118f3011671b05d7fc826d19ea73143))
+* **deps:** bump actions/setup-node from 6 to 7 ([4aab368](https://github.com/kusold/Shreddit/commit/4aab368760d70e9386ec7cae374aa9ec7d409966))
+* **deps:** bump actions/setup-python from 6 to 7 ([f4879c2](https://github.com/kusold/Shreddit/commit/f4879c28061ee45a8bce061985d9804f487bb6ec))
+* **deps:** bump certifi from 2025.10.5 to 2026.10.19 ([9d4e7d3](https://github.com/kusold/Shreddit/commit/9d4e7d32ebfe4291b3b5029727a622dc21226a5e))
+* **deps:** bump cycjimmy/semantic-release-action from 6.0.0 to 8.1.4 ([e16d718](https://github.com/kusold/Shreddit/commit/e16d718321ee558c53083bd4a6b580ff7a2cf842))
+* **deps:** bump idna from 3.11 to 3.15 ([a500a7e](https://github.com/kusold/Shreddit/commit/a500a7ec09212d50843d8b4f629f3d083d237d0a))
+* **deps:** bump softprops/action-gh-release from 2 to 3 ([40c73f2](https://github.com/kusold/Shreddit/commit/40c73f238c3d26a34e06960fb5241e61b16d3353))
+* **deps:** bump tornado from 6.5.5 to 6.5.6 ([97e6b5b](https://github.com/kusold/Shreddit/commit/97e6b5b9b66fa9e47889befd9537422bb658351a))
+* **deps:** bump tornado from 6.5.6 to 6.5.7 ([f7e3e3f](https://github.com/kusold/Shreddit/commit/f7e3e3f130e6a5d723bd47609e9c89cf1703fcde))
+* **deps:** bump tornado from 6.6 to 6.6.1 ([952d8d2](https://github.com/kusold/Shreddit/commit/952d8d2ecb6f5ac941250d0876096e3e2224ac38))
+* **deps:** bump urllib3 from 2.6.3 to 2.7.0 ([3c3d64c](https://github.com/kusold/Shreddit/commit/3c3d64c682b24cc530965a49bcfc76be4d26914e))
+* **deps:** bump urllib3 from 2.7.0 to 2.8.0 ([ee1adab](https://github.com/kusold/Shreddit/commit/ee1adabacd7807a1e775bc811fa112bfa86c0ff4))
+* **deps:** lock file maintenance ([11eba0d](https://github.com/kusold/Shreddit/commit/11eba0d3e8c52009647b801648a0d41c4e2f8c9e))
+* **deps:** lock file maintenance ([daa3c37](https://github.com/kusold/Shreddit/commit/daa3c37e8340d00b6e1e95c061fb64a133aa9669))
+* **deps:** update actions/dependency-review-action action to v5.0.1 ([#295](https://github.com/kusold/Shreddit/issues/295)) ([3499f1e](https://github.com/kusold/Shreddit/commit/3499f1e7c155964901f277955f8c6881d6453316))
+* **deps:** update dependency node to v24.15.0 ([#248](https://github.com/kusold/Shreddit/issues/248)) ([3995ea3](https://github.com/kusold/Shreddit/commit/3995ea3c492c28614d597f45834369553d0e6d3a))
+* **deps:** update dependency node to v24.16.0 ([#255](https://github.com/kusold/Shreddit/issues/255)) ([3d270dd](https://github.com/kusold/Shreddit/commit/3d270dd113f1c3427e62ec15fb167c97062a9e05))
+* **deps:** update dependency node to v24.17.0 ([#262](https://github.com/kusold/Shreddit/issues/262)) ([6552c4f](https://github.com/kusold/Shreddit/commit/6552c4f005b9c8d2826e5ac7713c9e0947b65b11))
+* **deps:** update dependency node to v24.18.0 ([#263](https://github.com/kusold/Shreddit/issues/263)) ([8beb25a](https://github.com/kusold/Shreddit/commit/8beb25aa2450fb5f69cd4fc285a94214a359b016))
+* **deps:** update dependency node to v24.18.1 ([#267](https://github.com/kusold/Shreddit/issues/267)) ([bd6f90b](https://github.com/kusold/Shreddit/commit/bd6f90b6327eaf76e16d1870b018cd6bb455b030))
+* **deps:** update dependency node to v24.19.0 ([#268](https://github.com/kusold/Shreddit/issues/268)) ([289db98](https://github.com/kusold/Shreddit/commit/289db98e810107de5577c6eddad17eeba008f1bf))
+* **deps:** update dependency node to v24.20.0 ([#270](https://github.com/kusold/Shreddit/issues/270)) ([0909d40](https://github.com/kusold/Shreddit/commit/0909d403bf7ba1d5cbca5458f89b3bcf71cae151))
+* **deps:** update dependency node to v24.21.0 ([#273](https://github.com/kusold/Shreddit/issues/273)) ([bfbee72](https://github.com/kusold/Shreddit/commit/bfbee72df8babbd74181753cd1c1efe57195152d))
+* **deps:** update dependency node to v24.22.0 ([#279](https://github.com/kusold/Shreddit/issues/279)) ([5691766](https://github.com/kusold/Shreddit/commit/56917666e51bf0376aca9674745c3ff4ebbcd382))
+* **deps:** update dependency node to v24.22.1 ([#280](https://github.com/kusold/Shreddit/issues/280)) ([6880f45](https://github.com/kusold/Shreddit/commit/6880f45e2a584d6633fe8bdf7b8f2862a9d59dad))
+* **deps:** update dependency node to v24.22.2 ([#285](https://github.com/kusold/Shreddit/issues/285)) ([e051995](https://github.com/kusold/Shreddit/commit/e05199591b5d5e31e3966e9ca94c0c63c7c4ae24))
+* **deps:** update dependency node to v24.22.3 ([#294](https://github.com/kusold/Shreddit/issues/294)) ([b98eec4](https://github.com/kusold/Shreddit/commit/b98eec488cead854c215015ab3ff961256f3b2f7))
+* **deps:** update dependency pytest to v9 [security] ([b346d42](https://github.com/kusold/Shreddit/commit/b346d4293a91891b94a19e8bd56874748208d388))
+* **deps:** update dependency python ([d990091](https://github.com/kusold/Shreddit/commit/d990091969835c399c37360168963a3ab1b13ca3))
+* **deps:** update dependency python to v3.14.4 ([#243](https://github.com/kusold/Shreddit/issues/243)) ([e39ac48](https://github.com/kusold/Shreddit/commit/e39ac487832767750aa93c0fd4f7728a16e64803))
+* **deps:** update dependency python to v3.14.5 ([#253](https://github.com/kusold/Shreddit/issues/253)) ([e861329](https://github.com/kusold/Shreddit/commit/e86132906803925b1a911741846d21ab9dbe661a))
+* **deps:** update dependency python to v3.14.6 ([#259](https://github.com/kusold/Shreddit/issues/259)) ([2de9ca9](https://github.com/kusold/Shreddit/commit/2de9ca91c95c9ff51fc10cf73b4d20667140b66c))
+* **deps:** update dependency python to v3.14.7 ([#269](https://github.com/kusold/Shreddit/issues/269)) ([1fe4b09](https://github.com/kusold/Shreddit/commit/1fe4b0926910d9659c2a13efcaf70b5faae2a46b))
+* **deps:** update dependency python to v3.14.8 ([#274](https://github.com/kusold/Shreddit/issues/274)) ([9aaf195](https://github.com/kusold/Shreddit/commit/9aaf195d82f17752103291aa156d89ee9e750958))
+* **deps:** update dependency tornado to v6.5.8 [security] ([3bef72d](https://github.com/kusold/Shreddit/commit/3bef72d95588df1e31cf68f15a663fade3f63088))
+* **deps:** update dependency tornado to v6.6 [security] ([e9e7ffa](https://github.com/kusold/Shreddit/commit/e9e7ffaeae07e38602ee83b55708cd543505d2bc))
+* **deps:** update sigstore/cosign-installer action to v4.1.2 ([#249](https://github.com/kusold/Shreddit/issues/249)) ([5b0a24e](https://github.com/kusold/Shreddit/commit/5b0a24ec265064db2e4bdf4b7ceed7ff38439402))
+* **deps:** update sigstore/cosign-installer action to v4.1.3 ([#288](https://github.com/kusold/Shreddit/issues/288)) ([56accfd](https://github.com/kusold/Shreddit/commit/56accfd9257e3b77e70124af3e157e1580ff21ea))
+* **deps:** update sigstore/cosign-installer action to v4.1.4 ([#298](https://github.com/kusold/Shreddit/issues/298)) ([f26ea0b](https://github.com/kusold/Shreddit/commit/f26ea0b95bfcc85bc3deafaa0f2e96aeaaf73252))
+
 ## [6.5.0](https://github.com/kusold/Shreddit/compare/v6.4.1...v6.5.0) (2026-04-07)
 
 ### Features
